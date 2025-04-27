@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+  - name: InfluxDB_Sensors # Имя источника данных
+    type: influxdb
+    access: proxy
+    database: sensors # Наша БД
+    user: telegraf
+    url: http://influxdb:8086 # Имя сервиса InfluxDB
+    jsonData:
+      httpMode: GET
+      version: InfluxQL # Используем InfluxQL для InfluxDB 1.8
+      tlsSkipVerify: true
+    secureJsonData:
+      password: telegraf
