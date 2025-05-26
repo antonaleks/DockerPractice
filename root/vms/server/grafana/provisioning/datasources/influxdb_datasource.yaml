@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB_Sensors
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    database: sensors
+    user: telegraf
+    isDefault: true
+    jsonData:
+      dbName: sensors
+      httpMode: POST
+      timeInterval: "10s"
+      version: InfluxQL
+    secureJsonData:
+      password: "telegraf_password_safe"
