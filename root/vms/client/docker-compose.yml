@@ -1,0 +1,90 @@
+services:
+  temperature_sensor_1:
+    image: iasiks/sensor-simulator:latest # Убедись, что это имя твоего локально собранного образа
+    container_name: temp_sensor_alpha
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      - MQTT_BROKER_HOST=192.168.31.103
+      - MQTT_BROKER_PORT=1883
+      - SENSOR_NAME=alpha_temp
+      - SENSOR_TYPE=temperature
+      - PUBLISH_INTERVAL=10
+      - BIRTH_DAY_OPERAND=13 # Твой день рождения
+      - TOPIC_STYLE=json
+
+  pressure_sensor_1:
+    image: iasiks/sensor-simulator:latest
+    container_name: pressure_sensor_beta
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      - MQTT_BROKER_HOST=192.168.31.103
+      - MQTT_BROKER_PORT=1883
+      - SENSOR_NAME=beta_pressure
+      - SENSOR_TYPE=pressure
+      - PUBLISH_INTERVAL=12
+      - BIRTH_DAY_OPERAND=13
+      - TOPIC_STYLE=json
+
+  current_sensor_1:
+    image: iasiks/sensor-simulator:latest
+    container_name: current_sensor_gamma
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      - MQTT_BROKER_HOST=192.168.31.103
+      - MQTT_BROKER_PORT=1883
+      - SENSOR_NAME=gamma_current
+      - SENSOR_TYPE=current
+      - PUBLISH_INTERVAL=15
+      - BIRTH_DAY_OPERAND=13
+      - TOPIC_STYLE=json
+
+  humidity_sensor_1:
+    image: iasiks/sensor-simulator:latest
+    container_name: humidity_sensor_delta
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      - MQTT_BROKER_HOST=192.168.31.103
+      - MQTT_BROKER_PORT=1883
+      - SENSOR_NAME=delta_humidity
+      - SENSOR_TYPE=humidity
+      - PUBLISH_INTERVAL=18
+      - BIRTH_DAY_OPERAND=13
+      - TOPIC_STYLE=json
+
+  temperature_sensor_2:
+    image: iasiks/sensor-simulator:latest
+    container_name: temp_sensor_epsilon
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      - MQTT_BROKER_HOST=192.168.31.103
+      - MQTT_BROKER_PORT=1883
+      - SENSOR_NAME=epsilon_temp
+      - SENSOR_TYPE=temperature
+      - PUBLISH_INTERVAL=11
+      - BIRTH_DAY_OPERAND=13
+      - TOPIC_STYLE=json
+
+  pressure_sensor_2:
+    image: iasiks/sensor-simulator:latest
+    container_name: pressure_sensor_zeta
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      - MQTT_BROKER_HOST=192.168.31.103
+      - MQTT_BROKER_PORT=1883
+      - SENSOR_NAME=zeta_pressure
+      - SENSOR_TYPE=pressure
+      - PUBLISH_INTERVAL=14
+      - BIRTH_DAY_OPERAND=13
+      - TOPIC_STYLE=json
