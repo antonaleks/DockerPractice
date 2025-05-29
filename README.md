@@ -5,7 +5,8 @@
 
 Необходимо развернуть следующую систему:
 
-![image](assets/images/DockerTask.png)
+![DockerTask](https://github.com/user-attachments/assets/ad1e1139-a0d5-474e-ac4d-d46df9240ae8)
+
 
 Симуляторы сенсоров, развернутые в докер контейнерах, публикуют сообщения на Mqtt брокер. Сервис Consumer подписывается на все сообщение,
 опубликованные в брокере, и заносит их в базу данных временных рядов. Сервис dashboard отображает графики полученных данных от сервисов.
@@ -59,5 +60,3 @@
       - docker-compose.yml
       
   - report.md - Отчет markdown
-
-P.S. опираться можно на данную [статью](https://coderlessons.com/articles/programmirovanie/raspberry-pi-iot-datchiki-influxdb-mqtt-i-grafana)

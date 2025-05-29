@@ -22,7 +22,6 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/:/etc/grafana/
-
     environment:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=admin
@@ -32,11 +31,8 @@ services:
       - 3000:3000
     networks:
       - server-net
-
-
 volumes:
   influx_data: {}
   grafana_data: {}
-
 networks:
   server-net: {}
