@@ -1,24 +1,90 @@
-version: "3"
-
 services:
-  temp_sensor:
-    image: antonaleks/data-simulator
+  temperature_room:
+    image: ${DOCKERHUB_USERNAME}/sensor-simulator:latest
+    restart: always
     environment:
-      - SIM_HOST=192.168.1.1
-      - SIM_NAME=TIRCAHL24
-      - SIM_PERIOD=5
-      - SIM_TYPE=temperature
-  pressure_sensor:
-    image: antonaleks/data-simulator
+      MQTT_BROKER_HOST: ${MQTT_BROKER_HOST}
+      MQTT_BROKER_PORT: ${MQTT_BROKER_PORT}
+      SENSOR_TYPE: temperature
+      SENSOR_NAME: temperature_sensor_1
+      PUBLISH_INTERVAL: 3
+      FORMULA_TYPE: sine
+      TOPIC_MODE: json
+      BIRTH_DAY: ${BIRTH_DAY}
+      BIRTH_MONTH: ${BIRTH_MONTH}
+      BIRTH_YEAR: ${BIRTH_YEAR}
+
+  pressure_room:
+    image: ${DOCKERHUB_USERNAME}/sensor-simulator:latest
+    restart: always
     environment:
-      - SIM_HOST=192.168.1.1
-      - SIM_NAME=PIRCAHL11
-      - SIM_PERIOD=10
-      - SIM_TYPE=pressure
-  current_sensor:
-    image: antonaleks/data-simulator
+      MQTT_BROKER_HOST: ${MQTT_BROKER_HOST}
+      MQTT_BROKER_PORT: ${MQTT_BROKER_PORT}
+      SENSOR_TYPE: pressure
+      SENSOR_NAME: pressure_sensor_1
+      PUBLISH_INTERVAL: 3
+      FORMULA_TYPE: random
+      TOPIC_MODE: json
+      BIRTH_DAY: ${BIRTH_DAY}
+      BIRTH_MONTH: ${BIRTH_MONTH}
+      BIRTH_YEAR: ${BIRTH_YEAR}
+  
+  humidity_room:
+    image: ${DOCKERHUB_USERNAME}/sensor-simulator:latest
+    restart: always
     environment:
-      - SIM_HOST=192.168.1.1
-      - SIM_NAME=A0_CURRENT
-      - SIM_PERIOD=1
-      - SIM_TYPE=current
+      MQTT_BROKER_HOST: ${MQTT_BROKER_HOST}
+      MQTT_BROKER_PORT: ${MQTT_BROKER_PORT}
+      SENSOR_TYPE: humidity
+      SENSOR_NAME: humidity_sensor_1
+      PUBLISH_INTERVAL: 3
+      FORMULA_TYPE: trend
+      TOPIC_MODE: json
+      BIRTH_DAY: ${BIRTH_DAY}
+      BIRTH_MONTH: ${BIRTH_MONTH}
+      BIRTH_YEAR: ${BIRTH_YEAR}  
+    
+  current_motor:
+    image: ${DOCKERHUB_USERNAME}/sensor-simulator:latest
+    restart: always
+    environment:
+      MQTT_BROKER_HOST: ${MQTT_BROKER_HOST}
+      MQTT_BROKER_PORT: ${MQTT_BROKER_PORT}
+      SENSOR_TYPE: current
+      SENSOR_NAME: current_sensor_1
+      PUBLISH_INTERVAL: 5
+      FORMULA_TYPE: sine
+      TOPIC_MODE: json
+      BIRTH_DAY: ${BIRTH_DAY}
+      BIRTH_MONTH: ${BIRTH_MONTH}
+      BIRTH_YEAR: ${BIRTH_YEAR}
+
+  pressure_outside:
+    image: ${DOCKERHUB_USERNAME}/sensor-simulator:latest
+    restart: always
+    environment:
+      MQTT_BROKER_HOST: ${MQTT_BROKER_HOST}
+      MQTT_BROKER_PORT: ${MQTT_BROKER_PORT}
+      SENSOR_TYPE: pressure
+      SENSOR_NAME: pressure_sensor_2
+      PUBLISH_INTERVAL: 7
+      FORMULA_TYPE: random
+      TOPIC_MODE: json
+      BIRTH_DAY: ${BIRTH_DAY}
+      BIRTH_MONTH: ${BIRTH_MONTH}
+      BIRTH_YEAR: ${BIRTH_YEAR}
+
+  temperature_outside:
+    image: ${DOCKERHUB_USERNAME}/sensor-simulator:latest
+    restart: always
+    environment:
+      MQTT_BROKER_HOST: ${MQTT_BROKER_HOST}
+      MQTT_BROKER_PORT: ${MQTT_BROKER_PORT}
+      SENSOR_TYPE: temperature
+      SENSOR_NAME: temperature_sensor_2
+      PUBLISH_INTERVAL: 4
+      FORMULA_TYPE: birthday
+      TOPIC_MODE: json
+      BIRTH_DAY: ${BIRTH_DAY}
+      BIRTH_MONTH: ${BIRTH_MONTH}
+      BIRTH_YEAR: ${BIRTH_YEAR}    

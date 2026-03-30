@@ -1,0 +1,44 @@
+services:
+  influxdb: 
+    image: influxdb:1.8
+    container_name: influxdb
+    restart: always
+    ports:
+     - "8086:8086"
+    volumes:
+     - influx:/var/lib/influxdb
+    networks:
+     - monitoring
+
+  telegraf:
+    image: telegraf
+    container_name: telegraf
+    restart: always
+    depends_on:
+      - influxdb
+    volumes:
+      - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+    networks:
+      - monitoring
+  
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: grafana
+    restart: always
+    depends_on:
+      - influxdb
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    networks:
+      - monitoring
+
+volumes:
+  influx:
+  grafana-data:
+ 
+networks:
+  monitoring:
+    driver: bridge
