@@ -1,0 +1,82 @@
+services:
+  temp_1:
+    image: rodjonn/kulakov-sensor-simulator:latest
+    container_name: sensor_temp_1
+    environment:
+      - SIM_TYPE=temperature
+      - SIM_NAME=temp_1
+      - SIM_HOST=mosquitto
+      - SIM_PORT=1883
+      - SIM_PERIOD=2
+    networks:
+      - iot_network
+    restart: unless-stopped
+
+  temp_2:
+    image: rodjonn/kulakov-sensor-simulator:latest
+    container_name: sensor_temp_2
+    environment:
+      - SIM_TYPE=temperature
+      - SIM_NAME=temp_2
+      - SIM_HOST=mosquitto
+      - SIM_PORT=1883
+      - SIM_PERIOD=3
+    networks:
+      - iot_network
+    restart: unless-stopped
+
+  pressure_1:
+    image: rodjonn/kulakov-sensor-simulator:latest
+    container_name: sensor_pressure_1
+    environment:
+      - SIM_TYPE=pressure
+      - SIM_NAME=pressure_1
+      - SIM_HOST=mosquitto
+      - SIM_PORT=1883
+      - SIM_PERIOD=5
+    networks:
+      - iot_network
+    restart: unless-stopped
+
+  current_1:
+    image: rodjonn/kulakov-sensor-simulator:latest
+    container_name: sensor_current_1
+    environment:
+      - SIM_TYPE=current
+      - SIM_NAME=current_1
+      - SIM_HOST=mosquitto
+      - SIM_PORT=1883
+      - SIM_PERIOD=2
+    networks:
+      - iot_network
+    restart: unless-stopped
+
+  humidity_1:
+    image: rodjonn/kulakov-sensor-simulator:latest
+    container_name: sensor_humidity_1
+    environment:
+      - SIM_TYPE=humidity
+      - SIM_NAME=humidity_1
+      - SIM_HOST=mosquitto
+      - SIM_PORT=1883
+      - SIM_PERIOD=4
+    networks:
+      - iot_network
+    restart: unless-stopped
+
+  humidity_2:
+    image: rodjonn/kulakov-sensor-simulator:latest
+    container_name: sensor_humidity_2
+    environment:
+      - SIM_TYPE=humidity
+      - SIM_NAME=humidity_2
+      - SIM_HOST=mosquitto
+      - SIM_PORT=1883
+      - SIM_PERIOD=6
+    networks:
+      - iot_network
+    restart: unless-stopped
+
+networks:
+  iot_network:
+    external: true
