@@ -1,0 +1,49 @@
+﻿version: '3'
+networks:
+  monitoring:
+
+services:
+  broker:
+    image: eclipse-mosquitto
+    networks:
+      - monitoring
+    ports:
+      - "1883:1883"
+    volumes:
+      - ../gateway/mosquitto:/mosquitto/config
+
+  influxdb:
+    image: influxdb:1.8
+    networks:
+      - monitoring
+    volumes:
+      - influxdb_data:/var/lib/influxdb
+    environment:
+      - INFLUXDB_DB=sensors
+      - INFLUXDB_USER=telegraf
+      - INFLUXDB_USER_PASSWORD=telegraf
+
+  telegraf:
+    image: telegraf:latest
+    networks:
+      - monitoring
+    volumes:
+      - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+    depends_on:
+      - influxdb
+      - broker
+
+  grafana:
+    image: grafana/grafana:latest
+    networks:
+      - monitoring
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - influxdb
+
+volumes:
+  influxdb_data:
+  grafana_data:
