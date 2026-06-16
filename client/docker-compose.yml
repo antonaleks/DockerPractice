@@ -1,0 +1,49 @@
+﻿version: '3'
+services:
+  temp1:
+    image: sc0ve/sensor-simulator:latest
+    environment:
+      - SIM_HOST=host.docker.internal
+      - SIM_TYPE=temperature
+      - SIM_NAME=temp1
+      - SIM_INTERVAL=2
+
+  temp2:
+    image: sc0ve/sensor-simulator:latest
+    environment:
+      - SIM_HOST=host.docker.internal
+      - SIM_TYPE=temperature
+      - SIM_NAME=temp2
+      - SIM_INTERVAL=3
+
+  pressure1:
+    image: sc0ve/sensor-simulator:latest
+    environment:
+      - SIM_HOST=host.docker.internal
+      - SIM_TYPE=pressure
+      - SIM_NAME=pressure1
+      - SIM_INTERVAL=2
+
+  pressure2:
+    image: sc0ve/sensor-simulator:latest
+    environment:
+      - SIM_HOST=host.docker.internal
+      - SIM_TYPE=pressure
+      - SIM_NAME=pressure2
+      - SIM_INTERVAL=4
+
+  current1:
+    image: sc0ve/sensor-simulator:latest
+    environment:
+      - SIM_HOST=host.docker.internal
+      - SIM_TYPE=current
+      - SIM_NAME=current1
+      - SIM_INTERVAL=2
+
+  humidity1:
+    image: sc0ve/sensor-simulator:latest
+    environment:
+      - SIM_HOST=host.docker.internal
+      - SIM_TYPE=humidity
+      - SIM_NAME=humidity1
+      - SIM_INTERVAL=2
